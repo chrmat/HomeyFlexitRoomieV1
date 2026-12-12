@@ -1,0 +1,137 @@
+{
+  "id": "com.chrmat.flexitroomiev1",
+  "version": "0.1.0",
+  "compatibility": ">=13.6.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Flexit Roomie V1",
+    "no": "Flexit Roomie V1"
+  },
+  "description": {
+    "en": "Control EcoVent v1 fans on your local network.",
+    "no": "Styr EcoVent v1-vifter på lokalnettet."
+  },
+  "category": [
+    "climate"
+  ],
+  "permissions": [],
+  "author": {
+    "name": "chrmat"
+  },
+  "drivers": [
+    {
+      "id": "roomie",
+      "name": {
+        "en": "Flexit Roomie WiFi V1",
+        "no": "Flexit Roomie WiFi V1"
+      },
+      "class": "fan",
+      "connectivity": [
+        "lan"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "capabilities": [
+        "onoff",
+        "roomie_speed",
+        "roomie_airflow",
+        "measure_humidity",
+        "roomie_boost"
+      ],
+      "pair": [
+        {
+          "id": "address"
+        }
+      ]
+    }
+  ],
+  "capabilities": {
+    "roomie_speed": {
+      "type": "enum",
+      "title": {
+        "en": "Speed",
+        "no": "Hastighet"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "values": [
+        {
+          "id": "low",
+          "title": {
+            "en": "Low",
+            "no": "Lav"
+          }
+        },
+        {
+          "id": "medium",
+          "title": {
+            "en": "Medium",
+            "no": "Middels"
+          }
+        },
+        {
+          "id": "high",
+          "title": {
+            "en": "High",
+            "no": "Høy"
+          }
+        },
+        {
+          "id": "manual",
+          "title": {
+            "en": "Manual (read only)",
+            "no": "Manuell (kun avlesning)"
+          }
+        }
+      ]
+    },
+    "roomie_airflow": {
+      "type": "enum",
+      "title": {
+        "en": "Airflow",
+        "no": "Luftstrøm"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "values": [
+        {
+          "id": "ventilation",
+          "title": {
+            "en": "Ventilation",
+            "no": "Ventilasjon"
+          }
+        },
+        {
+          "id": "heat_recovery",
+          "title": {
+            "en": "Heat recovery",
+            "no": "Varmegjenvinning"
+          }
+        },
+        {
+          "id": "air_supply",
+          "title": {
+            "en": "Air supply",
+            "no": "Tilluft"
+          }
+        }
+      ]
+    },
+    "roomie_boost": {
+      "type": "boolean",
+      "title": {
+        "en": "Boost",
+        "no": "Forsering"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "toggle"
+    }
+  }
+}
