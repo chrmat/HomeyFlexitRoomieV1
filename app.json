@@ -203,7 +203,7 @@
       "type": "boolean",
       "title": {
         "en": "Boost (experimental)",
-        "no": "Forsering (eksperimentell)"
+        "no": "Boost (eksperimentell)"
       },
       "getable": true,
       "setable": true,
@@ -279,7 +279,7 @@
         "id": "roomie_boost_true",
         "title": {
           "en": "Boost turned on",
-          "no": "Forsering ble slått på"
+          "no": "Boost ble slått på"
         },
         "args": [
           {
@@ -293,7 +293,7 @@
         "id": "roomie_boost_false",
         "title": {
           "en": "Boost turned off",
-          "no": "Forsering ble slått av"
+          "no": "Boost ble slått av"
         },
         "args": [
           {
@@ -414,7 +414,7 @@
         "id": "is_roomie_boost",
         "title": {
           "en": "Boost !{{is|is not}} active",
-          "no": "Forsering !{{er|er ikke}} aktiv"
+          "no": "Boost !{{er|er ikke}} aktiv"
         },
         "args": [
           {
@@ -528,7 +528,7 @@
         "id": "boost_true",
         "title": {
           "en": "Turn on boost (experimental)",
-          "no": "Slå på forsering (eksperimentell)"
+          "no": "Slå på Boost (eksperimentell)"
         },
         "args": [
           {
@@ -542,7 +542,7 @@
         "id": "boost_false",
         "title": {
           "en": "Turn off boost (experimental)",
-          "no": "Slå av forsering (eksperimentell)"
+          "no": "Slå av Boost (eksperimentell)"
         },
         "args": [
           {

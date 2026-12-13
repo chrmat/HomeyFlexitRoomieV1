@@ -33,7 +33,7 @@ Use **When** speed, airflow or boost changes; **And** to check the current speed
 1. Kjør installasjonskommandoene over fra riktig gren. Velg Homey Pro (Early 2023). Ikke bruk `--clean` ved oppgradering.
 2. Legg til én Flexit Roomie WiFi V1. Skriv inn viftens lokale IPv4-adresse og UDP-port (vanligvis 4000). Velg **Test og legg til vifte**. Gi hver vifte et eget navn.
 3. Sammenlign luftfuktighet og modus med Flexit-appen. Sjekk **Siste kontakt (UTC)** og test av/på, hastighet og luftstrøm. Gjenopprett opprinnelige innstillinger etter testen.
-4. Prøv et Flow-kort manuelt før du aktiverer automatiseringer. Forsering er eksperimentell: sjekk at viften faktisk reagerer. IP-adresse, port og oppdateringsintervall kan endres under avanserte enhetsinnstillinger.
+4. Prøv et Flow-kort manuelt før du aktiverer automatiseringer. Boost er eksperimentell: sjekk at viften faktisk reagerer. IP-adresse, port og oppdateringsintervall kan endres under avanserte enhetsinnstillinger.
 
 ## Verify
 
