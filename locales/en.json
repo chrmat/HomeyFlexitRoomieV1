@@ -10,5 +10,6 @@
   "manual": "Manual speed is read-only. Choose low, medium or high.",
   "unknown": "State unknown.",
   "interval": "Invalid update interval.",
-  "failed": "Could not add fan."
+  "failed": "Could not add fan.",
+  "busy": "Fan is busy. Please try again shortly."
 }

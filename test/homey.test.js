@@ -181,3 +181,34 @@ test('pairing view reports a localized failure and retries successfully', async 
   await submit({preventDefault() {}});
   assert(done && created.host === '127.0.0.1');
 });
+
+test('four outstanding commands per fan, reject overflow and release capacity on failure', async t => {
+  const {device,stats} = await fixture(t);
+  const burst = [device.control('roomie_speed','manual'), ...Array.from({length:5}, () => device.control('onoff',false))];
+  const outcomes = await Promise.allSettled(burst);
+  assert.deepEqual(outcomes.map(x => x.reason?.message ?? 'ok'), ['manual','ok','ok','ok','busy','busy']);
+  await device.control('onoff',false);
+  await stats.poll();
+  assert.equal(stats.ms,30000);
+});
+
+test('stagger fan startup without accumulating device references', () => {
+  const driver = new Driver();
+  assert.deepEqual([100,100,200,3000].map(now => driver.startDelay(now)), [0,500,900,0]);
+});
+
+test('throttle diagnostics, preserve last good time on failure, refresh on recovery', async t => {
+  let now = Date.UTC(2026,0,1);
+  t.mock.method(Date, 'now', () => now);
+  const {stats,state,f} = await fixture(t);
+  assert.equal(state.roomie_contact,'2026-01-01 00:00');
+  now += 240000; await stats.poll();
+  assert.equal(state.roomie_contact,'2026-01-01 00:00');
+  now += 60000; await stats.poll();
+  assert.equal(state.roomie_contact,'2026-01-01 00:05');
+  now += 60000; await stats.poll();
+  now += 60000; f.broken = true; await stats.poll();
+  assert.equal(state.roomie_contact,'2026-01-01 00:06');
+  f.broken = false; await stats.poll();
+  assert.equal(state.roomie_contact,'2026-01-01 00:07');
+});

@@ -22,7 +22,7 @@ In the Homey mobile app, add **Flexit Roomie WiFi V1**. Enter the fan’s IPv4 a
 - Ventilation, heat recovery, and air supply modes.
 - Relative humidity when the fan provides a valid reading.
 - Optional boost on units that report it at pairing. Boost writes are inferred by upstream and may not be supported by every fan. The app reads back the state and reports a failure if the fan does not confirm it.
-- The app reads the fan at startup, after writes, and every 30 seconds by default. Choose 10, 15, 30, 60 or 120 seconds per fan. Failed polls mark the fan unavailable and double the delay up to 5 minutes; success restores the selected interval. Last contact is displayed in UTC (minute precision).
+- The app reads the fan at startup, after writes, and every 30 seconds by default. Choose 10, 15, 30, 60 or 120 seconds per fan. Failed polls mark the fan unavailable and double the delay up to 5 minutes; success restores the selected interval. Last contact (UTC, minute precision) refreshes about every five minutes and on loss/recovery. Initial reads are staggered by 500 ms. Up to four pending or running controls/settings changes per fan are accepted; further requests return a busy error. Polling continues independently of that limit.
 
 ## Homey Flow
 
@@ -32,7 +32,7 @@ Use **When** speed, airflow or boost changes; **And** to check the current speed
 
 1. Kjør installasjonskommandoene over fra riktig gren. Velg Homey Pro (Early 2023). Ikke bruk `--clean` ved oppgradering.
 2. Legg til én Flexit Roomie WiFi V1. Skriv inn viftens lokale IPv4-adresse og UDP-port (vanligvis 4000). Velg **Test og legg til vifte**. Gi hver vifte et eget navn.
-3. Sammenlign luftfuktighet og modus med Flexit-appen. Sjekk **Siste kontakt (UTC)** og test av/på, hastighet og luftstrøm. Gjenopprett opprinnelige innstillinger etter testen.
+3. Sammenlign luftfuktighet og modus med Flexit-appen. Sjekk **Siste kontakt (UTC)** (oppdateres omtrent hvert femte minutt og ved brudd eller gjenoppretting) og test av/på, hastighet og luftstrøm. Gjenopprett opprinnelige innstillinger etter testen.
 4. Prøv et Flow-kort manuelt før du aktiverer automatiseringer. Boost er eksperimentell: sjekk at viften faktisk reagerer. IP-adresse, port og oppdateringsintervall kan endres under avanserte enhetsinnstillinger.
 
 ## Verify

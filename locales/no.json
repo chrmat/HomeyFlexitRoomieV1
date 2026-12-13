@@ -10,5 +10,6 @@
   "manual": "Manuell hastighet kan bare leses. Velg lav, middels eller høy.",
   "unknown": "Ukjent tilstand.",
   "interval": "Ugyldig oppdateringsintervall.",
-  "failed": "Kunne ikke legge til viften."
+  "failed": "Kunne ikke legge til viften.",
+  "busy": "Viften er opptatt. Prøv igjen om litt."
 }

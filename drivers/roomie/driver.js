@@ -5,6 +5,15 @@ const { randomUUID } = require('node:crypto');
 const { Roomie, endpoint } = require('../../lib/roomie');
 
 module.exports = class RoomieDriver extends Homey.Driver {
+  #nextStart = 0;
+
+  // Offset initial reads so equal polling intervals do not start in lockstep.
+  startDelay(now = performance.now()) {
+    const start = Math.max(this.#nextStart, now);
+    this.#nextStart = start + 500;
+    return Math.ceil(start - now);
+  }
+
   async probe(input, except = null) {
     let target;
     try { target = endpoint(input); }
