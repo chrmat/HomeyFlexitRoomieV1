@@ -1,6 +1,6 @@
 {
   "id": "com.chrmat.flexitroomiev1",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "compatibility": ">=13.6.0",
   "sdk": 3,
   "platforms": [
@@ -40,11 +40,87 @@
         "roomie_speed",
         "roomie_airflow",
         "measure_humidity",
-        "roomie_boost"
+        "roomie_boost",
+        "roomie_manual",
+        "roomie_contact"
       ],
       "pair": [
         {
           "id": "address"
+        }
+      ],
+      "images": {
+        "small": "/drivers/roomie/assets/images/small.png",
+        "large": "/drivers/roomie/assets/images/large.png",
+        "xlarge": "/drivers/roomie/assets/images/xlarge.png"
+      },
+      "settings": [
+        {
+          "id": "host",
+          "type": "text",
+          "label": {
+            "en": "Fan IPv4 address",
+            "no": "Viftens IPv4-adresse"
+          },
+          "value": ""
+        },
+        {
+          "id": "port",
+          "type": "number",
+          "label": {
+            "en": "UDP port",
+            "no": "UDP-port"
+          },
+          "value": 4000,
+          "min": 1,
+          "max": 65535,
+          "step": 1
+        },
+        {
+          "id": "interval",
+          "type": "dropdown",
+          "label": {
+            "en": "Update interval",
+            "no": "Oppdateringsintervall"
+          },
+          "value": "30",
+          "values": [
+            {
+              "id": "10",
+              "label": {
+                "en": "10 seconds",
+                "no": "10 sekunder"
+              }
+            },
+            {
+              "id": "15",
+              "label": {
+                "en": "15 seconds",
+                "no": "15 sekunder"
+              }
+            },
+            {
+              "id": "30",
+              "label": {
+                "en": "30 seconds",
+                "no": "30 sekunder"
+              }
+            },
+            {
+              "id": "60",
+              "label": {
+                "en": "60 seconds",
+                "no": "60 sekunder"
+              }
+            },
+            {
+              "id": "120",
+              "label": {
+                "en": "120 seconds",
+                "no": "120 sekunder"
+              }
+            }
+          ]
         }
       ]
     }
@@ -126,12 +202,361 @@
     "roomie_boost": {
       "type": "boolean",
       "title": {
-        "en": "Boost",
-        "no": "Forsering"
+        "en": "Boost (experimental)",
+        "no": "Forsering (eksperimentell)"
       },
       "getable": true,
       "setable": true,
       "uiComponent": "toggle"
+    },
+    "roomie_manual": {
+      "type": "number",
+      "title": {
+        "en": "Manual speed",
+        "no": "Manuell hastighet"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": false,
+      "units": {
+        "en": "%",
+        "no": "%"
+      },
+      "min": 0,
+      "max": 100,
+      "decimals": 0
+    },
+    "roomie_contact": {
+      "type": "string",
+      "title": {
+        "en": "Last contact (UTC)",
+        "no": "Siste kontakt (UTC)"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": false
     }
-  }
+  },
+  "brandColor": "#12636B",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "flow": {
+    "triggers": [
+      {
+        "id": "roomie_speed_changed",
+        "title": {
+          "en": "Speed changed",
+          "no": "Hastigheten ble endret"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=roomie&capabilities=roomie_speed"
+          }
+        ]
+      },
+      {
+        "id": "roomie_airflow_changed",
+        "title": {
+          "en": "Airflow changed",
+          "no": "Luftstrømmen ble endret"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=roomie&capabilities=roomie_airflow"
+          }
+        ]
+      },
+      {
+        "id": "roomie_boost_true",
+        "title": {
+          "en": "Boost turned on",
+          "no": "Forsering ble slått på"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=roomie&capabilities=roomie_boost"
+          }
+        ]
+      },
+      {
+        "id": "roomie_boost_false",
+        "title": {
+          "en": "Boost turned off",
+          "no": "Forsering ble slått av"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=roomie&capabilities=roomie_boost"
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "is_roomie_speed",
+        "title": {
+          "en": "Speed !{{is|is not}}",
+          "no": "Hastigheten !{{er|er ikke}}"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=roomie&capabilities=roomie_speed"
+          },
+          {
+            "name": "value",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "low",
+                "label": {
+                  "en": "Low",
+                  "no": "Lav"
+                }
+              },
+              {
+                "id": "medium",
+                "label": {
+                  "en": "Medium",
+                  "no": "Middels"
+                }
+              },
+              {
+                "id": "high",
+                "label": {
+                  "en": "High",
+                  "no": "Høy"
+                }
+              },
+              {
+                "id": "manual",
+                "label": {
+                  "en": "Manual (read only)",
+                  "no": "Manuell (kun avlesning)"
+                }
+              }
+            ],
+            "title": {
+              "en": "Speed",
+              "no": "Hastighet"
+            }
+          }
+        ],
+        "titleFormatted": {
+          "en": "Speed !{{is|is not}} [[value]]",
+          "no": "Hastigheten !{{er|er ikke}} [[value]]"
+        }
+      },
+      {
+        "id": "is_roomie_airflow",
+        "title": {
+          "en": "Airflow !{{is|is not}}",
+          "no": "Luftstrømmen !{{er|er ikke}}"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=roomie&capabilities=roomie_airflow"
+          },
+          {
+            "name": "value",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "ventilation",
+                "label": {
+                  "en": "Ventilation",
+                  "no": "Ventilasjon"
+                }
+              },
+              {
+                "id": "heat_recovery",
+                "label": {
+                  "en": "Heat recovery",
+                  "no": "Varmegjenvinning"
+                }
+              },
+              {
+                "id": "air_supply",
+                "label": {
+                  "en": "Air supply",
+                  "no": "Tilluft"
+                }
+              }
+            ],
+            "title": {
+              "en": "Airflow",
+              "no": "Luftstrøm"
+            }
+          }
+        ],
+        "titleFormatted": {
+          "en": "Airflow !{{is|is not}} [[value]]",
+          "no": "Luftstrømmen !{{er|er ikke}} [[value]]"
+        }
+      },
+      {
+        "id": "is_roomie_boost",
+        "title": {
+          "en": "Boost !{{is|is not}} active",
+          "no": "Forsering !{{er|er ikke}} aktiv"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=roomie&capabilities=roomie_boost"
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "set_roomie_speed",
+        "title": {
+          "en": "Set speed",
+          "no": "Sett hastighet"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=roomie&capabilities=roomie_speed"
+          },
+          {
+            "name": "value",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "low",
+                "label": {
+                  "en": "Low",
+                  "no": "Lav"
+                }
+              },
+              {
+                "id": "medium",
+                "label": {
+                  "en": "Medium",
+                  "no": "Middels"
+                }
+              },
+              {
+                "id": "high",
+                "label": {
+                  "en": "High",
+                  "no": "Høy"
+                }
+              }
+            ],
+            "title": {
+              "en": "Speed",
+              "no": "Hastighet"
+            }
+          }
+        ],
+        "titleFormatted": {
+          "en": "Set speed [[value]]",
+          "no": "Sett hastighet [[value]]"
+        }
+      },
+      {
+        "id": "set_roomie_airflow",
+        "title": {
+          "en": "Set airflow",
+          "no": "Sett luftstrøm"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=roomie&capabilities=roomie_airflow"
+          },
+          {
+            "name": "value",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "ventilation",
+                "label": {
+                  "en": "Ventilation",
+                  "no": "Ventilasjon"
+                }
+              },
+              {
+                "id": "heat_recovery",
+                "label": {
+                  "en": "Heat recovery",
+                  "no": "Varmegjenvinning"
+                }
+              },
+              {
+                "id": "air_supply",
+                "label": {
+                  "en": "Air supply",
+                  "no": "Tilluft"
+                }
+              }
+            ],
+            "title": {
+              "en": "Airflow",
+              "no": "Luftstrøm"
+            }
+          }
+        ],
+        "titleFormatted": {
+          "en": "Set airflow [[value]]",
+          "no": "Sett luftstrøm [[value]]"
+        }
+      },
+      {
+        "id": "boost_true",
+        "title": {
+          "en": "Turn on boost (experimental)",
+          "no": "Slå på forsering (eksperimentell)"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=roomie&capabilities=roomie_boost"
+          }
+        ]
+      },
+      {
+        "id": "boost_false",
+        "title": {
+          "en": "Turn off boost (experimental)",
+          "no": "Slå av forsering (eksperimentell)"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=roomie&capabilities=roomie_boost"
+          }
+        ]
+      }
+    ]
+  },
+  "source": "https://github.com/chrmat/HomeyFlexitRoomieV1",
+  "bugs": {
+    "url": "https://github.com/chrmat/HomeyFlexitRoomieV1/issues"
+  },
+  "support": "https://github.com/chrmat/HomeyFlexitRoomieV1/issues"
 }

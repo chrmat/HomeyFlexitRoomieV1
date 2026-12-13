@@ -1,0 +1,14 @@
+{
+  "address": "Viftens IPv4-adresse",
+  "port": "UDP-port",
+  "add": "Test og legg til vifte",
+  "checking": "Venter på svar fra EcoVent v1 …",
+  "duplicate": "Viften er allerede lagt til.",
+  "target": "Kontroller IPv4-adressen og UDP-porten (1–65535).",
+  "offline": "Mangler gyldig EcoVent v1-svar. Kontroller adresse, port og Wi-Fi.",
+  "confirm": "Viften bekreftet ikke endringen.",
+  "manual": "Manuell hastighet kan bare leses. Velg lav, middels eller høy.",
+  "unknown": "Ukjent tilstand.",
+  "interval": "Ugyldig oppdateringsintervall.",
+  "failed": "Kunne ikke legge til viften."
+}

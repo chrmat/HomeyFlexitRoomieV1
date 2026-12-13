@@ -1,24 +1,38 @@
 'use strict';
 
 const Homey = require('homey');
+const { randomUUID } = require('node:crypto');
 const { Roomie, endpoint } = require('../../lib/roomie');
 
 module.exports = class RoomieDriver extends Homey.Driver {
+  async probe(input, except = null) {
+    let target;
+    try { target = endpoint(input); }
+    catch { throw new Error(this.homey.__('target')); }
+    const duplicate = this.getDevices().some(device => {
+      if (device === except) return false;
+      const settings = device.getSettings();
+      const host = settings.host || device.getStoreValue('host');
+      const port = settings.host ? settings.port : device.getStoreValue('port');
+      return host?.trim() === target.host && Number(port) === target.port;
+    });
+    if (duplicate) throw new Error(this.homey.__('duplicate'));
+    try {
+      const client = new Roomie(target, { retries: 0 });
+      const status = await client.status();
+      return { target, status };
+    } catch { throw new Error(this.homey.__('offline')); }
+  }
+
   async onPair(session) {
     session.setHandler('probe', async input => {
-      const target = endpoint(input);
-      const id = `${target.host}:${target.port}`;
-      if (this.getDevices().some(device => device.getData().id === id)) {
-        throw new Error('This fan is already paired');
-      }
-      const status = await new Roomie(target, { retries: 0 }).status();
-      const capabilities = this.manifest.capabilities.filter(cap =>
-        (cap !== 'roomie_boost' || status.boost !== null));
+      const { target, status } = await this.probe(input);
       return {
-        name: `Flexit Roomie (${target.host})`,
-        data: { id },
-        store: target,
-        capabilities,
+        name: 'Flexit Roomie V1',
+        data: { id: randomUUID() }, // The endpoint can change without replacing Flow references.
+        settings: { ...target, interval: '30' },
+        capabilities: this.manifest.capabilities.filter(cap =>
+          cap !== 'roomie_boost' || status.boost !== null),
       };
     });
   }

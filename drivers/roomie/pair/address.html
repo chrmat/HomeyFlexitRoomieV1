@@ -1,13 +1,13 @@
 <form id="roomie-form" class="homey-form">
   <div class="homey-form-group">
-    <label class="homey-form-label" for="roomie-host">Fan IPv4 address</label>
+    <label class="homey-form-label" for="roomie-host" data-i18n="address">Fan IPv4 address</label>
     <input id="roomie-host" class="homey-form-input" inputmode="decimal" placeholder="192.168.1.50" required>
   </div>
   <div class="homey-form-group">
-    <label class="homey-form-label" for="roomie-port">UDP port</label>
+    <label class="homey-form-label" for="roomie-port" data-i18n="port">UDP port</label>
     <input id="roomie-port" class="homey-form-input" type="number" min="1" max="65535" value="4000" required>
   </div>
-  <button id="roomie-add" type="submit" class="homey-button-primary-full">Test and add fan</button>
+  <button id="roomie-add" type="submit" class="homey-button-primary-full" data-i18n="add">Test and add fan</button>
   <p id="roomie-status" role="status" aria-live="polite"></p>
 </form>
 <script>
@@ -19,7 +19,7 @@
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       button.disabled = true;
-      status.textContent = 'Checking for an EcoVent v1 reply…';
+      status.textContent = Homey.__('checking');
       try {
         const device = await Homey.emit('probe', {
           host: document.getElementById('roomie-host').value,
@@ -28,7 +28,7 @@
         await Homey.createDevice(device);
         Homey.done();
       } catch (error) {
-        status.textContent = error.message || String(error);
+        status.textContent = error.message || (typeof error === 'string' ? error : Homey.__('failed'));
         button.disabled = false;
       }
     });

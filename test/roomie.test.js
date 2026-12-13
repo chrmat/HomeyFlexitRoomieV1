@@ -73,7 +73,7 @@ test('real UDP: serializes simultaneous power requests and reads back all contro
   const states = await Promise.all([client.setPower(true), client.setPower(true)]);
   assert.ok(states.every(state => state.on));
   assert.equal(log.filter(([cmd]) => cmd === 3).length, 1);
-  assert.equal((await client.setSpeed(3)).speed, 3);
+  assert.equal((await client.selectSpeed(3)).speed, 3);
   assert.equal((await client.setAirflow(2)).airflow, 2);
   assert.equal((await client.setBoost(true)).boost, true);
   assert.equal((await client.setPower(false)).on, false);
@@ -94,4 +94,19 @@ test('boost read-back reflects what fan reports, and absent boost is not written
   const unsupported = await fan(t, { boost:null });
   await assert.rejects(unsupported.client.setBoost(true), /does not report boost/);
   assert.deepEqual(unsupported.log, [[1,0]]);
+});
+
+test('rejects truncated fields, conflicting power and impossible settings', () => {
+  for (const bytes of [[3,1,27,2],[3,1,3,0],[3,1,4,5],[3,0,6,3]]) {
+    assert.throws(() => parseStatus(frame(bytes)));
+  }
+});
+
+test('fresh status avoids redundant writes', async t => {
+  const { client, log } = await fan(t);
+  await client.setPower(true);
+  log.length = 0;
+  await client.selectSpeed(1);
+  await client.setBoost(false);
+  assert.deepEqual(log, [[1,0],[1,0]]);
 });
