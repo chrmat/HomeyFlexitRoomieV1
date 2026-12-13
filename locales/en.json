@@ -1,0 +1,15 @@
+{
+  "address": "Fan IPv4 address",
+  "port": "UDP port",
+  "add": "Test and add fan",
+  "checking": "Waiting for an EcoVent v1 reply…",
+  "duplicate": "Fan already paired.",
+  "target": "Check the IPv4 address and UDP port (1–65535).",
+  "offline": "No valid EcoVent v1 reply. Check address, port and Wi-Fi.",
+  "confirm": "Fan did not confirm the change.",
+  "manual": "Manual speed is read-only. Choose low, medium or high.",
+  "unknown": "State unknown.",
+  "interval": "Invalid update interval.",
+  "failed": "Could not add fan.",
+  "busy": "Fan is busy. Please try again shortly."
+}
